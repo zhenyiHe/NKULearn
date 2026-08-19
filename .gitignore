@@ -1,0 +1,14 @@
+# 环境变量与密钥：绝不可提交（.env 内含真实 API Key）
+.env
+.env.*
+!.env.example
+
+# 依赖与日志
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db

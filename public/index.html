@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 视口设置：适配移动端 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>睿见 · Life Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 应用根容器：flex 纵向布局，占满整个视口 -->
+  <div id="app">
+
+    <!-- 顶部导航栏 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <!-- 品牌信息（Logo + 标题） -->
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <!-- 火花/灵感图标 -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">睿见</h1>
+            <p class="brand-sub">你的 AI 人生教练</p>
+          </div>
+        </div>
+        <!-- 右侧操作区：清空对话 + 运行状态指示 -->
+        <div class="header-actions">
+          <button class="clear-btn" id="clearBtn" type="button" title="清空当前对话">清空对话</button>
+          <div class="status" id="status">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">在线</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 聊天主区域：可滚动 -->
+    <main class="chat-area" id="chatArea">
+
+      <!-- 欢迎界面（首次进入显示，发送第一条消息后隐藏） -->
+      <section class="welcome" id="welcome">
+        <div class="welcome-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.2 6.3L20.5 8l-5 4.2 1.7 6.4L12 14.9l-5.2 3.7L8.5 12.2 3.5 8l6.3.3L12 2z"/>
+          </svg>
+        </div>
+        <h2 class="welcome-title">你好，我是睿见</h2>
+        <p class="welcome-desc">一位专注陪伴你成长的人生教练。聊聊你的目标、困惑或心情，我会用心倾听，陪你一起找到答案。</p>
+        <!-- 快捷话题建议 -->
+        <div class="suggestions" id="suggestions">
+          <button class="chip" type="button" data-text="帮我梳理近期的个人成长目标">梳理成长目标</button>
+          <button class="chip" type="button" data-text="最近工作压力很大，我该怎么办？">应对压力</button>
+          <button class="chip" type="button" data-text="帮我制定一个可持续的早起习惯计划">养成好习惯</button>
+          <button class="chip" type="button" data-text="今天有什么值得关注的新闻？">了解今日热点</button>
+        </div>
+      </section>
+
+      <!-- 对话消息列表 -->
+      <section class="messages" id="messages" aria-live="polite"></section>
+    </main>
+
+    <!-- 底部输入区域 -->
+    <footer class="input-area">
+      <div class="input-box">
+        <!-- 多行输入框（自动增高） -->
+        <textarea id="input" rows="1" placeholder="和你的教练聊聊…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <div class="input-actions">
+          <span class="hint" id="hint">Enter 发送 · Shift+Enter 换行</span>
+          <!-- 停止生成按钮（生成期间显示） -->
+          <button class="stop-btn" id="stopBtn" type="button" title="停止生成" hidden>停止</button>
+          <!-- 发送按钮 -->
+          <button class="send-btn" id="sendBtn" type="button" title="发送" aria-label="发送">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M3.4 20.4l17.8-8.4L3.4 3.6l2.6 7.2 8.5 1.2-8.5 1.2-2.6 7.2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- 免责声明 -->
+      <p class="disclaimer">内容由 AI 生成，仅供参考 · 由火山方舟 DeepSeek-V4-Flash 提供支持</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

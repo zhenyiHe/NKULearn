@@ -1,0 +1,14 @@
+{
+  "name": "life-coach",
+  "version": "1.0.0",
+  "description": "基于火山方舟 DeepSeek-V4-Flash 的个人 AI 人生教练（Life Coach）对话网站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "license": "MIT"
+}
